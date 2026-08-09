@@ -74,7 +74,6 @@ _includes/ 目录里存放的都是一些组件, 用于在博客文章中重复�
 ```bash
 _default-layouts-/_layouts/default.html
 │  ├──> head.html ──> meta.html
-│  │                └──> fonts.html
 │  ├──> nav.html ──> footer.html ──> svg-icons.html
 │  ├──> toc.html        (条件: page.toc==true)
 │  └──> footer.html
