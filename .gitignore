@@ -1,6 +1,8 @@
 # jekyll local file
 .jekyll*
+.sass-cache/
 _site
+_tmps
 
 .obsidian
 templates

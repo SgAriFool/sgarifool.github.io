@@ -3,3 +3,55 @@
 My Personal Blog via GitHub
 
 创建流程参考: https://pianfan.github.io/build_own_website/
+
+---
+
+# 项目目录分析
+
+### 原本 jekyll-now 主题自带的文件
+
+- `_includes/`: 包含了 Jekyll 站点的全局布局文件, 用于在博客文章中重复使用相同的代码
+- `_layouts/`: 包含了 Jekyll 站点的全局布局文件, 用于定义博客文章的布局和样式
+- `_posts/`: 包含了博客文章的文件, 每个文件对应一篇博客文章
+- `_sass/`: 包含了 Jekyll 站点的全局样式文件, 用于定义博客文章的样式
+- `_config.yml`: 配置文件, 用于配置 Jekyll 站点的全局设置, 如站点名称、描述、作者信息等
+- `about.md`: 关于页面的文件, 用于展示作者的个人信息和联系信息
+- `index.html`: 站点的首页, 用于展示博客文章和导航
+- `style.css`: 站点的全局样式文件, 用于定义博客文章的样式, 如字体、颜色、布局等
+
+
+### 由于使用了 simple-jekyll-search 插件, 所以需要添加的文件:
+
+- ~~`js/`: 包含了 simple-jekyll-search 插件的 JavaScript 文件, 用于在博客文章中添加搜索功能~~
+  - 像 `simple-jekyll-search.min.js` 这样的 js 文件, 好像也可以通过引用一个在线的 js 文件来实现
+  - 看需不需要将所有的 js 文件都添加到 `js/` 目录下, 可以根据实际情况来判断
+  - 或者删除所有的 js 文件, 直接引用一个在线的 js 文件来实现
+  - 目前的做法是删掉了
+- `search.json`: 包含了博客文章的 JSON 文件, 用于在博客文章中添加搜索功能
+
+### 其他文件
+- `assets/`: 包含了博客文章的静态资源, 如图片、视频等
+- `tags.html`: 包含了博客文章的标签页面, 用于展示博客文章的标签和分类 (这个之前是 `tags/index.html`, 我这里简化了)
+- `.gitignore`: 用于管理 git 仓库, 避免将一些文件提交到仓库中
+
+
+# 关于项目文件更详细的分析
+
+### 项目的外观管理
+
+项目使用 `style.scss` 和 `_sass/` 来博客的所有外观
+
+- `style.scss` 是入口文件, 靠开头 --- 触发 Jekyll 编译
+- `_sass/` 包含了 `style.scss` 中引用的其他样式文件
+  - `_reset.scss`: 用于重置博客文章的默认样式, 如字体、颜色、布局等
+  - `_open-color.scss`: 提供 $oc-xxx 调色板, 在 `variables.scss` 中使用
+  - `_variables.scss`: 业务变量, 放在 `style.scss` 的最开头
+  - `_highlight.scss`: 用于定义博客文章的代码高亮样式
+
+### 项目的页面构建
+
+项目使用 `index.html` 作为首页, 
+
+
+
+

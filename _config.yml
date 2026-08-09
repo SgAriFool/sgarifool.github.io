@@ -29,7 +29,7 @@ navigation:
 # 具体可用的 iocn 图标, 可以在 _includes/svg-icons.html 中查看
 footer-links:
   email: 2987254017@qq.com
-  github: https://github.com/SgAriFool
+  github: SgAriFool # 只用用户名, 会自动添加 https://github.com/ 前缀
   rss: # just type anything here for a working RSS icon
 
 # 页脚 eg: Copyright (c) 2026 SgAriFool
@@ -41,6 +41,9 @@ footer-text: SgAriFool
 
 # 文章 url 格式
 permalink: /:title/
+# permalink: /:year/:month/:day/:title/ # 这个换不了, 图片路径会变
+# 分页设置, 渲染出来的网页每页显示的文章数量
+paginate: 8
 # 分页设置, 渲染出来的网页每页显示的文章数量
 paginate: 8
 # 分页 url 格式 , 其中 num 是分页编号, 例如 /page2/

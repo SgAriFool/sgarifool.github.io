@@ -4,20 +4,9 @@
 //
 
 // Colors
-$blue: $oc-blue-8;
-
 // Grays
-$black: #000;
-$darkerGray: #222;
-$darkGray: #333;
-$gray: #666;
-$lightGray: #eee;
-$white: #fff;
 
 // Font stacks
-$helvetica: Helvetica, Arial, sans-serif;
-$helveticaNeue: "Helvetica Neue", Helvetica, Arial, sans-serif;
-$georgia: Georgia, serif;
 
 // Fonts
 $base-font: "Noto Serif","PT Serif",source-han-serif-sc, "Source Han Serif SC", "Source Han Serif CN", "Source Han Serif TC", "Source Han Serif TW", "Source Han Serif","Songti SC", SimSon, serif;
@@ -30,18 +19,14 @@ $small-font-size: 14px;
 // Colors
 $base-color: $oc-gray-8;
 $base-lighten-color: $oc-gray-6;
-$base-lightener-color: $oc-gray-4;
 
 $background-color: $oc-gray-0;
-$background-lighten-color: #f8f9fa6b;
 
 $text-color: $base-color;
 $link-color: $oc-blue-8;
 $link-lighten-color: $oc-blue-6;
 $link-bghv-color: $oc-blue-0;
 $divider-color: $oc-gray-1;
-
-$error-color:$oc-blue-8;
 
 $table-border-color: $oc-gray-2;
 $table-background-color: $oc-gray-1;
