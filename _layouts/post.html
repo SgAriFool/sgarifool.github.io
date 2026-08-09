@@ -27,10 +27,21 @@ layout: default
     {{ content }}
   </div>
 
-  <!-- {% include disqus.html %} -->
   {% include giscus.html %}
 
 </article>
+
+<!-- 引入 Mermaid 图表库（仅文章页需要） -->
+<script src="https://unpkg.com/mermaid@8.9.3/dist/mermaid.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "default",
+    });
+    mermaid.init(undefined, document.querySelectorAll('.language-mermaid'));
+  });
+</script>
 
 <div class="pagination">
   {% if page.previous.url %}

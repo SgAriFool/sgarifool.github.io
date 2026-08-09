@@ -50,8 +50,24 @@ My Personal Blog via GitHub
 
 ### 项目的页面构建
 
-项目使用 `index.html` 作为首页, 
+项目的模板放在 `_layouts/` 目录下, 他们的关系如下:
 
+``` bash
+default.html  ← 唯一的"总壳"，无父布局
+     │
+     ├── index.html  直接声明 layout: default   → 只套 1 层
+     │
+     ├── page.html   声明 layout: default       → 是"中间壳"
+     │     ├── about.md    (layout: page)      → 套 2 层
+     │     └── tags.html   (layout: page)      → 套 2 层
+     │
+     └── post.html   声明 layout: default       → 也是"中间壳"
+           └── _posts/*.md (layout: post)      → 套 2 层
+```
+
+而 page.html 和 post.html 的区别是:
+- page.html 适合用于展示静态页面的, 如关于页面、标签页面等
+- post.html 适合用于展示博客文章的, 如博客文章页面
 
 
 
