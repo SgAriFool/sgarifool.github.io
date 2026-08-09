@@ -69,5 +69,36 @@ default.html  ← 唯一的"总壳"，无父布局
 - page.html 适合用于展示静态页面的, 如关于页面、标签页面等
 - post.html 适合用于展示博客文章的, 如博客文章页面
 
+_includes/ 目录里存放的都是一些组件, 用于在博客文章中重复使用相同的代码, 他们的引用关系如下:
+
+```bash
+_default-layouts-/_layouts/default.html
+│  ├──> head.html ──> meta.html
+│  │                └──> fonts.html
+│  ├──> nav.html ──> footer.html ──> svg-icons.html
+│  ├──> toc.html        (条件: page.toc==true)
+│  └──> footer.html
+│
+/_layouts/post.html
+│  ├──> giscus.html     (评论区)
+│  └──> mermaid.html    (图表)
+│
+index.html
+   ├──> search.html     (站内搜索)
+   └──> busuanzi.html   (访问统计)
+```
+
+具体来讲在构建 html 时, 会有一些布局, 比如页头、页脚、导航栏等, 他们被拆分成单独的文件, 放在 `_includes/` 目录下: 
+- `header.html`: 用于在博客文章中添加页头
+- `footer.html`: 用于在博客文章中添加页脚
+- `nav.html`: 用于在博客文章中添加导航栏 (比如头像, 名字等)
+
+在构建 html 时还会引入一些组件, 他们都放在 `_includes/` 目录下, 用于在博客文章中重复使用相同的代码:
+- `search.html`: 用于在博客文章中添加搜索功能
+- `busuanzi.html`: 用于在博客文章中添加访客统计功能
+- `mermaid.html`: 用于在博客文章中添加 Mermaid 图表功能
+- `giscus.html`: 用于在博客文章中添加 Giscus 评论功能
+
+
 
 
