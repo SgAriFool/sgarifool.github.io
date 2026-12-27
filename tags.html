@@ -4,6 +4,10 @@ title: Tags
 permalink: /tags/
 ---
 
+{% if site.posts.size == 0 %}
+  <h2>No post found</h2>
+{% endif %}
+
 <div class="tags">
   <ul class="label">
     {% for tag in site.tags %}
@@ -20,10 +24,18 @@ permalink: /tags/
     <h2 id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>
     <ul class="tag">
       {% for post in tag[1] %}
-        <li>
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-          <time>{{ post.date | date: "%Y-%m-%d" }}</time>
-        </li>
+        {% if post.title != null %}
+          <li>
+            {% if post.link %}
+              <a href="{{ post.link }}">
+            {% else %}
+              <a href="{{ post.url | relative_url }}">
+            {% endif %}
+                {{ post.title }}
+              </a>
+              <time>{{ post.date | date: "%Y-%m-%d" }}</time>
+          </li>
+        {% endif %}
       {% endfor %}
     </ul>
   {% endfor %}

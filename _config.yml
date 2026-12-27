@@ -25,7 +25,7 @@ navigation:
 
 
 # 页脚链接, 该键值对会在 svg-icons.html 中渲染
-# 目前仅支持 email, github, rss 三个 key
+# 支持 email, github, rss, weibo, facebook, zhihu, twitter, youtube; 填写任意非空值对应的图标就会显示
 footer-links:
   email: 2987254017@qq.com
   github: SgAriFool # 只用用户名, 会自动添加 https://github.com/ 前缀

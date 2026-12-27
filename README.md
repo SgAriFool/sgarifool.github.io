@@ -13,7 +13,7 @@ My Personal Blog via GitHub
 - `_includes/`: 可复用的页面组件, 按层级分为三个子目录
   - `layout/`: 页面骨架 (head / meta / nav / footer / svg-icons)
   - `components/`: 内容型组件 (post-meta / pagination / toc / search)
-  - `widgets/`: 第三方小部件 (giscus / mermaid / busuanzi)
+  - `widgets/`: 第三方小部件 (mathjax / giscus / mermaid / busuanzi)
 - `_layouts/`: 页面布局模板, `default` 是总壳, `page` / `post` 是中间壳
 - `_posts/`: 博客文章, 每个文件对应一篇博客文章
 - `_sass/`: 样式 partials, 由 `style.scss` 引入
@@ -78,7 +78,7 @@ _layouts/default.html
 
 _layouts/post.html
 │  ├──> components/post-meta.html      (日期 + 标签)
-│  ├──> widgets/giscus.html            (条件: page.comments)
+│  ├──> widgets/giscus.html            (默认开启, comments: false 可关闭)
 │  └──> components/pagination.html     (上一篇 / 下一篇)
 
 index.html
@@ -121,6 +121,6 @@ date: 2024-07-22
 tags:
   - tag1
   - tag2
-comments: true   # 是否开启评论区
+comments: true   # 评论区默认开启, 设为 false 可关闭
 toc: true        # 是否显示右侧目录
 ```

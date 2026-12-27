@@ -11,9 +11,9 @@ layout: default
     {{ content }}
   </div>
 
-  {% if page.comments %}
+  {% unless page.comments == false %}
     {% include widgets/giscus.html %}
-  {% endif %}
+  {% endunless %}
 </article>
 
 {% include components/pagination.html prev_url=page.previous.url next_url=page.next.url prev_label="← 上一篇" next_label="下一篇 →" %}
