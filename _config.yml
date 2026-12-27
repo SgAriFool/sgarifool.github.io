@@ -8,29 +8,28 @@ description: "爱斯基双钩的个人技术博客"
 
 url: https://sgarifool.github.io
 
-# 我的头像, 以及站点的ico
-avatar: https://sgarifool.github.io/assets/aliPS.png
-favicon: https://sgarifool.github.io/assets/ali.ico
+# 我的头像, 以及站点的 ico (相对于站点根目录, 模板中通过 relative_url 拼接)
+avatar: /assets/aliPS.png
+favicon: /assets/ali.ico
 
-# 导航栏, 该键值对会在 nav.html 中渲染 ?
-# 此处的 url 是渲染出来的 _site 目录下文件的相对路径, 例如 /about, /tags 等
+# 导航栏, 该键值对会在 nav.html 中渲染
+# 此处的 url 是渲染出来的 _site 目录下文件的相对路径, 例如 /about/, /tags/ 等
 # 如果是外部链接, 则需要添加完整的 url
 navigation:
   - name: 首页
     url: /
   - name: 关于
-    url: /about
+    url: /about/
   - name: 分类
-    url: /tags
+    url: /tags/
 
 
-# 页脚链接, 该键值对会在 footer.html 中渲染 ?
-# 未使用的配置项: zhihu, youtube, twitter, weibo
-# 具体可用的 iocn 图标, 可以在 _includes/svg-icons.html 中查看
+# 页脚链接, 该键值对会在 svg-icons.html 中渲染
+# 目前仅支持 email, github, rss 三个 key
 footer-links:
   email: 2987254017@qq.com
   github: SgAriFool # 只用用户名, 会自动添加 https://github.com/ 前缀
-  rss: # just type anything here for a working RSS icon
+  rss: true # 填任意非空值即可显示 RSS 图标
 
 # 页脚 eg: Copyright (c) 2026 SgAriFool
 footer-text: SgAriFool
@@ -41,25 +40,20 @@ footer-text: SgAriFool
 
 # 文章 url 格式
 permalink: /:title/
-# permalink: /:year/:month/:day/:title/ # 这个换不了, 图片路径会变
 # 分页设置, 渲染出来的网页每页显示的文章数量
 paginate: 8
-# 分页设置, 渲染出来的网页每页显示的文章数量
-paginate: 8
-# 分页 url 格式 , 其中 num 是分页编号, 例如 /page2/
+# 分页 url 格式, 其中 num 是分页编号, 例如 /page2/
 paginate_path: /page:num/
-# 文章摘要的分隔符, 在文章中使用 <!-- more --> 标签分隔摘要和正文, 详情见 _post 目录下的文章文件
+# 文章摘要的分隔符, 在文章中使用 <!-- more --> 标签分隔摘要和正文, 详情见 _posts 目录下的文章文件
 excerpt_separator: <!-- more -->
 
 # Markdown 解析器配置
-# Jekyll 3 now only supports Kramdown for Markdown
 kramdown:
   # Use GitHub flavored markdown, including triple backtick fenced code blocks
   input: GFM
-  # Jekyll 3 and GitHub Pages now only support rouge for syntax highlighting
+  # Jekyll 3 and GitHub Pages only support rouge for syntax highlighting
   syntax_highlighter: rouge
   syntax_highlighter_opts:
-    # Use existing pygments syntax highlighting css
     css_class: 'highlight'
 
 # Set the Sass partials directory, as we're using @imports
@@ -78,12 +72,3 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
-
-
-# The release of Jekyll Now (仅作标记无实际意义)
-version: v3.9.3
-
-
-
-
-

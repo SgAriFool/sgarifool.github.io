@@ -1,33 +1,30 @@
 <!DOCTYPE html>
-<html>
-  {% include head.html %}
+<html lang="zh-CN">
+  {% include layout/head.html %}
   <body>
-    {% include nav.html %}
+    {% include layout/nav.html %}
 
-    {% if page.toc==true %}
+    {% if page.toc == true %}
       <aside class="toc">
-        {% include toc.html html=content %}
+        <div class="toc-title">目录</div>
+        {% include components/toc.html html=content %}
       </aside>
     {% endif %}
 
-    <div id="main" role="main" class="wrapper-content">
+    <div id="main" role="main" class="wrapper-content{% if page.toc == true %} withtoc{% endif %}">
       <div class="container">
         {{ content }}
       </div>
     </div>
 
-     {% if page.toc==true %}
-    <script>
-      document.getElementById("main").classList.add("withtoc");
-    </script>
-    {% endif %}
-
-    <div class="wrapper-footer-mobile">
+    <div class="wrapper-footer">
       <footer class="footer">
-        {% include footer.html %}
+        {% include layout/footer.html %}
       </footer>
     </div>
 
+    {% if content contains 'language-mermaid' %}
+      {% include widgets/mermaid.html %}
+    {% endif %}
   </body>
-
 </html>

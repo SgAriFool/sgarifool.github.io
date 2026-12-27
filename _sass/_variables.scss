@@ -1,15 +1,9 @@
-
 //
 // VARIABLES
 //
 
-// Colors
-// Grays
-
-// Font stacks
-
 // Fonts
-$base-font: "Noto Serif","PT Serif",source-han-serif-sc, "Source Han Serif SC", "Source Han Serif CN", "Source Han Serif TC", "Source Han Serif TW", "Source Han Serif","Songti SC", SimSon, serif;
+$base-font: "Noto Serif", "PT Serif", source-han-serif-sc, "Source Han Serif SC", "Source Han Serif CN", "Source Han Serif TC", "Source Han Serif TW", "Source Han Serif", "Songti SC", SimSun, serif;
 $code-font: 'Menlo', 'Courier New', 'Monaco', monospace;
 
 // Font sizes
@@ -37,7 +31,6 @@ $blockquote-border-color: $oc-gray-3;
 $footnote-link-border-color: $oc-gray-1;
 $footnote-link-background-over-color: $oc-gray-1;
 
-// $selection-color: $oc-black;
 $selection-background-color: $oc-gray-3;
 
 $tag-index-label-background-color: $oc-gray-2;
@@ -65,7 +58,7 @@ $li-child-size-ratio: 0.95;
 
 $dt-width: 180px;
 $dt-dd-space: 20px;
-$dd-position: $dt-width+$dt-dd-space;
+$dd-position: $dt-width + $dt-dd-space;
 
 // Mobile breakpoints
 @mixin mobile {

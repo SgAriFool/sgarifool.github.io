@@ -8,52 +8,49 @@ My Personal Blog via GitHub
 
 # 项目目录分析
 
-### 原本 jekyll-now 主题自带的文件
+### jekyll-now 主题基础结构
 
-- `_includes/`: 包含了 Jekyll 站点的全局布局文件, 用于在博客文章中重复使用相同的代码
-- `_layouts/`: 包含了 Jekyll 站点的全局布局文件, 用于定义博客文章的布局和样式
-- `_posts/`: 包含了博客文章的文件, 每个文件对应一篇博客文章
-- `_sass/`: 包含了 Jekyll 站点的全局样式文件, 用于定义博客文章的样式
-- `_config.yml`: 配置文件, 用于配置 Jekyll 站点的全局设置, 如站点名称、描述、作者信息等
-- `about.md`: 关于页面的文件, 用于展示作者的个人信息和联系信息
-- `index.html`: 站点的首页, 用于展示博客文章和导航
-- `style.css`: 站点的全局样式文件, 用于定义博客文章的样式, 如字体、颜色、布局等
+- `_includes/`: 可复用的页面组件, 按层级分为三个子目录
+  - `layout/`: 页面骨架 (head / meta / nav / footer / svg-icons)
+  - `components/`: 内容型组件 (post-meta / pagination / toc / search)
+  - `widgets/`: 第三方小部件 (giscus / mermaid / busuanzi)
+- `_layouts/`: 页面布局模板, `default` 是总壳, `page` / `post` 是中间壳
+- `_posts/`: 博客文章, 每个文件对应一篇博客文章
+- `_sass/`: 样式 partials, 由 `style.scss` 引入
+- `_config.yml`: 配置文件, 用于配置 Jekyll 站点的全局设置, 如站点名称、描述、导航等
+- `about.md`: 关于页面
+- `index.html`: 站点的首页, 展示文章列表、搜索和分页
+- `style.scss`: 样式的入口文件, Jekyll 会把它编译为 `/style.css`
+- `tags.html`: 标签页, 展示所有标签及对应文章
+- `search.json`: 站内搜索的数据源, 由 simple-jekyll-search 读取
+- `assets/`: 文章静态资源, 如图片、头像、favicon 等
+- `.gitignore` / `.gitattributes`: Git 忽略规则与换行符规则
 
+### 本地运行
 
-### 由于使用了 simple-jekyll-search 插件, 所以需要添加的文件:
+```bash
+jekyll s
+```
 
-- ~~`js/`: 包含了 simple-jekyll-search 插件的 JavaScript 文件, 用于在博客文章中添加搜索功能~~
-  - 像 `simple-jekyll-search.min.js` 这样的 js 文件, 好像也可以通过引用一个在线的 js 文件来实现
-  - 看需不需要将所有的 js 文件都添加到 `js/` 目录下, 可以根据实际情况来判断
-  - 或者删除所有的 js 文件, 直接引用一个在线的 js 文件来实现
-  - 目前的做法是删掉了
-- `search.json`: 包含了博客文章的 JSON 文件, 用于在博客文章中添加搜索功能
-
-### 其他文件
-- `assets/`: 包含了博客文章的静态资源, 如图片、视频等
-- `tags.html`: 包含了博客文章的标签页面, 用于展示博客文章的标签和分类 (这个之前是 `tags/index.html`, 我这里简化了)
-- `.gitignore`: 用于管理 git 仓库, 避免将一些文件提交到仓库中
-
-
-# 关于项目文件更详细的分析
+站点由 GitHub Pages 内置的 Jekyll 构建, 仓库中不需要 Gemfile。
 
 ### 项目的外观管理
 
-项目使用 `style.scss` 和 `_sass/` 来博客的所有外观
+项目使用 `style.scss` 和 `_sass/` 来管理博客的所有外观
 
-- `style.scss` 是入口文件, 靠开头 --- 触发 Jekyll 编译
+- `style.scss` 是入口文件, 靠开头 `---` 触发 Jekyll 编译
 - `_sass/` 包含了 `style.scss` 中引用的其他样式文件
-  - `_reset.scss`: 用于重置博客文章的默认样式, 如字体、颜色、布局等
-  - `_open-color.scss`: 提供 $oc-xxx 调色板, 在 `variables.scss` 中使用
-  - `_variables.scss`: 业务变量, 放在 `style.scss` 的最开头
-  - `_highlight.scss`: 用于定义博客文章的代码高亮样式
+  - `_reset.scss`: 重置浏览器默认样式
+  - `_open-color.scss`: 提供 `$oc-xxx` 调色板, 在 `_variables.scss` 中使用
+  - `_variables.scss`: 业务变量与移动端断点 mixin
+  - `_highlights.scss`: 代码高亮样式
 
 ### 项目的页面构建
 
 项目的模板放在 `_layouts/` 目录下, 他们的关系如下:
 
-``` bash
-default.html  ← 唯一的"总壳"，无父布局
+```bash
+default.html  ← 唯一的"总壳", 无父布局
      │
      ├── index.html  直接声明 layout: default   → 只套 1 层
      │
@@ -65,39 +62,65 @@ default.html  ← 唯一的"总壳"，无父布局
            └── _posts/*.md (layout: post)      → 套 2 层
 ```
 
-而 page.html 和 post.html 的区别是:
-- page.html 适合用于展示静态页面的, 如关于页面、标签页面等
-- post.html 适合用于展示博客文章的, 如博客文章页面
+`page.html` 适合展示静态页面 (关于页、标签页等), `post.html` 适合展示博客文章。
 
-_includes/ 目录里存放的都是一些组件, 用于在博客文章中重复使用相同的代码, 他们的引用关系如下:
+`default.html` 与 `_includes/` 的引用关系:
 
 ```bash
-_default-layouts-/_layouts/default.html
-│  ├──> head.html ──> meta.html
-│  ├──> nav.html ──> footer.html ──> svg-icons.html
-│  ├──> toc.html        (条件: page.toc==true)
-│  └──> footer.html
-│
-/_layouts/post.html
-│  ├──> giscus.html     (评论区)
-│  └──> mermaid.html    (图表)
-│
+_layouts/default.html
+│  ├──> layout/head.html ──> layout/meta.html
+│  │     └──> widgets/mathjax.html     (条件: 页面内容包含 $ 公式)
+│  ├──> layout/nav.html
+│  ├──> components/toc.html            (条件: page.toc == true)
+│  ├──> layout/footer.html ──> layout/svg-icons.html
+│  ├──> {{ content }}
+│  └──> widgets/mermaid.html           (条件: 页面内容包含 mermaid 代码块)
+
+_layouts/post.html
+│  ├──> components/post-meta.html      (日期 + 标签)
+│  ├──> widgets/giscus.html            (条件: page.comments)
+│  └──> components/pagination.html     (上一篇 / 下一篇)
+
 index.html
-   ├──> search.html     (站内搜索)
-   └──> busuanzi.html   (访问统计)
+│  ├──> components/search.html
+│  ├──> components/post-meta.html
+│  ├──> components/pagination.html     (分页)
+│  └──> widgets/busuanzi.html          (访问统计)
 ```
 
-具体来讲在构建 html 时, 会有一些布局, 比如页头、页脚、导航栏等, 他们被拆分成单独的文件, 放在 `_includes/` 目录下: 
-- `header.html`: 用于在博客文章中添加页头
-- `footer.html`: 用于在博客文章中添加页脚
-- `nav.html`: 用于在博客文章中添加导航栏 (比如头像, 名字等)
+### _includes 组件说明
 
-在构建 html 时还会引入一些组件, 他们都放在 `_includes/` 目录下, 用于在博客文章中重复使用相同的代码:
-- `search.html`: 用于在博客文章中添加搜索功能
-- `busuanzi.html`: 用于在博客文章中添加访客统计功能
-- `mermaid.html`: 用于在博客文章中添加 Mermaid 图表功能
-- `giscus.html`: 用于在博客文章中添加 Giscus 评论功能
+**layout/ 页面骨架**
 
+- `head.html`: 页面的 `<head>`; 当页面渲染内容包含 `$` 公式时按需引入 `widgets/mathjax.html`, 无需在 front matter 中手动开启
+- `meta.html`: 字符集、viewport、description、og 等元信息
+- `nav.html`: 侧边栏, 包含头像、站名、简介和导航栏
+- `footer.html`: 版权声明; 内部引入 `svg-icons.html` 渲染页脚图标 (仅支持 email / github / rss)
+- `svg-icons.html`: 页脚社交图标
 
+**components/ 内容型组件**
 
+- `post-meta.html`: 文章日期与标签列表
+- `pagination.html`: 首页分页与文章上一篇 / 下一篇
+- `toc.html`: 文章目录, 来自 https://github.com/allejo/jekyll-toc
+- `search.html`: 基于 simple-jekyll-search 的站内搜索
 
+**widgets/ 第三方小部件**
+
+- `mathjax.html`: MathJax 公式渲染; 任意页面内容包含 `$` 公式时自动加载
+- `giscus.html`: Giscus 评论区
+- `mermaid.html`: Mermaid 图表渲染; 任意页面正文出现 ` ```mermaid ` 代码块时自动加载, 无需手动配置
+- `busuanzi.html`: 不蒜子访问统计
+
+### 文章的 front matter
+
+```yaml
+layout: post
+title: 文章标题
+date: 2024-07-22
+tags:
+  - tag1
+  - tag2
+comments: true   # 是否开启评论区
+toc: true        # 是否显示右侧目录
+```

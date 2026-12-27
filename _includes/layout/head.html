@@ -1,0 +1,13 @@
+<head>
+  <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }}</title>
+
+  {% include layout/meta.html %}
+
+  <link rel="stylesheet" type="text/css" href="{{ '/style.css' | relative_url }}" />
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ '/feed.xml' | relative_url }}" />
+  <link rel="shortcut icon" href="{{ site.favicon | relative_url }}">
+
+  {% if content contains '$' %}
+  {% include widgets/mathjax.html %}
+  {% endif %}
+</head>

@@ -3,49 +3,17 @@ layout: default
 ---
 
 <article class="posts">
-  
   <h1>{{ page.title }}</h1>
 
-  <div class="meta">
-    <span class="date">
-      {{ page.date | date: "%Y-%m-%d" }}
-    </span>
-
-    <ul class="tag">
-      {% for tag in page.tags %}
-      <li>
-        <a href="{{ site.url }}{{ site.baseurl }}/tags#{{ tag }}">
-          {{ tag }}
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </div>
-
+  {% include components/post-meta.html post=page %}
 
   <div class="entry">
     {{ content }}
   </div>
 
-  {% include giscus.html %}
-
+  {% if page.comments %}
+    {% include widgets/giscus.html %}
+  {% endif %}
 </article>
 
-{% include mermaid.html %}
-
-<div class="pagination">
-  {% if page.previous.url %}
-    <span class="prev" >
-      <a href="{{ site.url }}{{ site.baseurl }}{{ page.previous.url }}">
-        ← 上一篇
-      </a>
-    </span>
-  {% endif %}
-  {% if page.next.url %}
-    <span class="next" >
-      <a href="{{ site.url }}{{ site.baseurl }}{{ page.next.url }}">
-        下一篇 →
-      </a>
-    </span>
-  {% endif %}
-</div>
+{% include components/pagination.html prev_url=page.previous.url next_url=page.next.url prev_label="← 上一篇" next_label="下一篇 →" %}

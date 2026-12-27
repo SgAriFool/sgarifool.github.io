@@ -1,0 +1,17 @@
+<div class="meta">
+  <span class="date">
+    {{ include.post.date | date: "%Y-%m-%d" }}
+  </span>
+
+  {% if include.post.tags.size > 0 %}
+  <ul class="tag">
+    {% for tag in include.post.tags %}
+    <li>
+      <a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">
+        {{ tag }}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>

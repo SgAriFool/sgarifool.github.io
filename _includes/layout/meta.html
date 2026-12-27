@@ -1,0 +1,14 @@
+    <meta charset="utf-8" />
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+
+    {% assign page_description = page.excerpt | default: site.description | strip_html | strip_newlines | strip | escape | truncate: 160 %}
+    <meta name="description" content="{{ page_description }}" />
+    <meta property="og:description" content="{{ page_description }}" />
+    <meta property="og:site_name" content="{{ site.name }}" />
+    <meta name="author" content="{{ site.name }}" />
+
+    {% if page.title %}
+    <meta property="og:title" content="{{ page.title | escape }}" />
+    <meta property="twitter:title" content="{{ page.title | escape }}" />
+    {% endif %}
